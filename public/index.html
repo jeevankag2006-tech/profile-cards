@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Studio — Your digital introduction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav"><a class="brand" href="/"><span class="brand-mark">PS</span> Profile<span>Studio</span></a><span class="nav-tag">WORKORA / TASK 02</span></nav>
+    <header class="top"><div class="eyebrow">YOUR DIGITAL INTRODUCTION</div>
+      <h1>Make a great first <em>impression.</em></h1>
+      <p class="muted">Create a beautiful, shareable profile in minutes. Add your details, preview your design, and publish your own personal card.</p>
+    </header>
+
+    <div class="maker">
+      <!-- novalidate: the server checks everything, so you can see its error messages while you build it -->
+      <form id="card-form" class="panel" novalidate><div class="panel-head"><div><span class="step">01 / DETAILS</span><h2>Tell us about yourself</h2></div><button type="button" id="reset-form" class="reset">Reset</button></div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" maxlength="60" autocomplete="name" placeholder="e.g. Ananya Rao" required aria-describedby="err-name">
+          <p class="field-error" id="err-name"></p>
+        </div>
+        <div class="field">
+          <label for="bio">Short bio <span class="hint" id="bio-count">0 / 280</span></label>
+          <textarea id="bio" name="bio" rows="3" maxlength="280" placeholder="What you study or do, and what you enjoy building"></textarea>
+          <p class="field-error" id="err-bio"></p>
+        </div>
+        <div class="field">
+          <label for="skills">Skills <span class="hint">separate with commas, up to 8</span></label>
+          <input id="skills" name="skills" placeholder="Python, SQL, Figma">
+          <p class="field-error" id="err-skills"></p>
+        </div>
+        <fieldset class="links">
+          <legend>Links <span class="hint">optional, full addresses</span></legend>
+          <div class="field">
+            <label for="github">GitHub</label>
+            <input id="github" name="github" type="url" placeholder="https://github.com/your-name">
+            <p class="field-error" id="err-github"></p>
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn</label>
+            <input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-name">
+            <p class="field-error" id="err-linkedin"></p>
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" placeholder="https://your-site.example">
+            <p class="field-error" id="err-website"></p>
+          </div>
+        </fieldset>
+        <p class="privacy-note">Your published profile and links are public. Only share information you want others to see.</p><button type="submit" id="make">Create &amp; publish card →</button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+
+      <section class="preview-col" aria-label="Preview of your card">
+        <div class="preview-head"><span class="step">02 / LIVE PREVIEW</span><span class="live-dot">Live</span></div>
+        <article class="card" id="preview">
+          <div class="card-band"></div>
+          <div class="avatar" id="pv-avatar" aria-hidden="true">?</div>
+          <h2 class="card-name" id="pv-name">Your name</h2>
+          <p class="card-bio" id="pv-bio">A line or two about you.</p>
+          <ul class="chips" id="pv-skills"></ul>
+          <div class="card-links" id="pv-links"></div>
+        </article>
+        <div class="result" id="result" hidden>
+          <p><strong>Your card is ready.</strong> It has its own page that you can share.</p>
+          <div class="result-actions">
+            <a id="result-link" class="button" href="/" target="_blank" rel="noopener">Open my card</a>
+            <button type="button" id="copy" class="button ghost">Copy link</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="recent">
+      <span class="step">03 / DISCOVER</span><h2>Recently published profiles</h2>
+      <ul id="recent" class="recent-list"></ul>
+      <p class="hint" id="recent-empty" hidden>No cards yet. Make the first one.</p>
+    </section>
+  <footer>PROFILE STUDIO <span>Built with Node.js, Express &amp; SQLite.</span></footer></main>
+  <script src="app.js"></script>
+</body>
+</html>

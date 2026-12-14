@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: profile-cards
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/profiles
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
